@@ -61,6 +61,23 @@ Measurement results were transmitted to a PC through UART and displayed using Pu
 
 The individual RTL modules and measurement flow were tested using Verilog testbenches , given in the folder as RTL_Module_Files,Testbench_Files . Hardware demonstration results are provided in the Output_Files section of the folder.
 
+## Project Configuration and Supporting Files
+
+### XDC Constraints File
+
+The `Basys3_Master.xdc` file contains the FPGA pin assignments and hardware constraints required for the project.
+
+It defines the physical pin mapping for the 100 MHz system clock, reset input, XADC auxiliary analog input (VAUX6) and UART transmission interface on the Basys 3 board.
+
+This file ensures that the RTL design interfaces correctly with the physical FPGA board.
+
+### Input Files
+
+The `Input_File/` directory contains supporting images and hardware setup references used during project development.
+
+It includes a photograph of the function generator used to provide analog input signals for hardware testing, with configurable waveform, frequency, amplitude and DC offset.
+
+These images document the experimental setup used to validate the FPGA-based measurement system.
 ### BRAM Inference Verification
 
 The Vivado synthesis utilization report is included as evidence of successful Block RAM inference during synthesis.
