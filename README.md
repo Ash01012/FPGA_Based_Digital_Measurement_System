@@ -67,6 +67,10 @@ The XADC operates at an actual sampling rate of approximately 961.54 kSPS.
 
 The signal period is estimated by counting the number of samples between successive rising crossings of the calculated mean value.
 
+During hardware testing, a sinusoidal input signal with a **function generator frequency of 60 kHz** was applied to the FPGA.
+
+The measurement engine reported a period of 16 samples.
+
 The estimated frequency is calculated as:
 
 $$
@@ -77,7 +81,7 @@ Where:
 - $F_s$ = Actual sampling frequency (961540 samples/second)
 - $N$ = Number of samples per signal period
 
-For the tested 60 kHz input signal, the measurement engine reported a period of 16 samples.
+Substituting the measured values:
 
 $$
 f = \frac{961540}{16}
@@ -87,7 +91,13 @@ $$
 f \approx 60.1 \text{ kHz}
 $$
 
-Thus, 16 samples correspond to an estimated frequency of approximately 60 kHz.
+**Comparison:**
+
+- Applied input frequency (Function Generator): 60 kHz
+- FPGA-estimated frequency: Approximately 60.1 kHz
+- Estimated period: 16 samples
+
+The estimated frequency closely matches the applied input frequency, demonstrating the period estimation capability of the FPGA-based measurement system.
 
 ## Limitations and Operating Constraints
 
