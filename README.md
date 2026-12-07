@@ -89,7 +89,7 @@ https://github.com/Ash01012/FPGA_Based_Digital_Measurement_System/blob/main/FPGA
 
 This provides evidence that the sample buffer was inferred as FPGA block memory rather than being implemented entirely using flip-flops.
 
-### Period Estimation and Sampling Rate
+## Period Estimation and Sampling Rate
 
 The XADC operates at an actual sampling rate of approximately 961.54 kSPS.
 
