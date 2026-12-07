@@ -69,23 +69,23 @@ The signal period is estimated by counting the number of samples between success
 
 The estimated frequency is calculated as:
 
-\[
+$$
 f = \frac{F_s}{N}
-\]
+$$
 
 Where:
-- \(F_s\) = Actual sampling frequency (961.54 kSPS)
-- \(N\) = Number of samples per signal period
+- $F_s$ = Actual sampling frequency (961540 samples/second)
+- $N$ = Number of samples per signal period
 
 For the tested 60 kHz input signal, the measurement engine reported a period of 16 samples.
 
-\[
+$$
 f = \frac{961540}{16}
-\]
+$$
 
-\[
+$$
 f \approx 60.1 \text{ kHz}
-\]
+$$
 
 Thus, 16 samples correspond to an estimated frequency of approximately 60 kHz.
 
