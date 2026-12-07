@@ -59,7 +59,18 @@ Measurement results were transmitted to a PC through UART and displayed using Pu
 
 ## Simulation and Verification
 
-The individual RTL modules and measurement flow were tested using Verilog testbenches. Hardware demonstration results are provided in the respective folders.
+The individual RTL modules and measurement flow were tested using Verilog testbenches , given in the folder as RTL_Module_Files,Testbench_Files . Hardware demonstration results are provided in the Output_Files section of the folder.
+
+### BRAM Inference Verification
+
+The Vivado synthesis utilization report is included as evidence of successful Block RAM inference during synthesis.
+
+The report confirms the inference of **0.5 Block RAM Tile (RAMB36 equivalent)**, corresponding to the memory implementation used for sample buffering.
+
+The synthesis report screenshot is available in:
+https://github.com/Ash01012/FPGA_Based_Digital_Measurement_System/blob/main/FPGA_Based_Digital_Measurement_System/BRAM_INFERENCE_proof.png
+
+This provides evidence that the sample buffer was inferred as FPGA block memory rather than being implemented entirely using flip-flops.
 
 ### Period Estimation and Sampling Rate
 
