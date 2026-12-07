@@ -1,0 +1,116 @@
+# FPGA-Based Smart Digital Measurement and Signal Analysis System
+
+An FPGA-based digital measurement and signal analysis system implemented using Verilog HDL on the **Basys 3 (Artix-7) FPGA board**.
+
+The system captures analog signals through the onboard XADC interface, stores samples in a 256-sample buffer, computes signal parameters using dedicated RTL processing modules, and transmits measurement results to a computer through UART.
+
+## Hardware and Tools
+
+- FPGA Board: Digilent Basys 3
+- FPGA Device: Xilinx Artix-7 XC7A35T
+- HDL: Verilog
+- Development Environment: Xilinx Vivado 2024.2
+- ADC Interface: Xilinx XADC Wizard (VAUX6)
+- Communication: UART (9600 baud)
+- PC Terminal: PuTTY
+
+## Architecture
+
+Function Generator → XADC → ADC Controller → 256-Sample Buffer → Measurement Processing → UART Transmitter → PC Terminal
+
+## Key Features
+
+- Analog signal acquisition using the FPGA's XADC.
+- Auxiliary analog input through VAUX6.
+- 256-sample data buffering.
+- Maximum, minimum and peak-to-peak voltage calculation.
+- Mean voltage calculation.
+- AC RMS calculation.
+- Signal period estimation using threshold-crossing detection.
+- UART-based transmission of measurement results to a PC.
+
+## RTL Modules
+
+| Module | Function |
+|---|---|
+| `adc_controller` | Controls XADC data acquisition through the DRP interface |
+| `bufferBRAM_256_module` | Stores 256 samples |
+| `SAMPLE_PROCESSOR` | Calculates signal MEAN,Maximum,Minimum,peaktopeak|
+| `SAMPLE_PROCESSOR_1` | Calculates other statistics signal using MEAN,i.e AC frequency and RMS value|
+| `measurement_engine_Controller` | Coordinates measurement processing |
+| `measurement_uart_reporter` | Formats measurement results for UART |
+| `uart_tx` | Serial data transmission |
+| `top_module` | Integrates the complete system |
+
+## Measurement Parameters
+
+- Maximum voltage
+- Minimum voltage
+- Peak-to-peak voltage
+- Mean voltage
+- AC RMS voltage
+- Estimated signal period
+
+## Hardware Demonstration
+
+The design was tested using a function generator connected to the Basys 3 XADC auxiliary input.
+
+Measurement results were transmitted to a PC through UART and displayed using PuTTY. Sine, square and triangular waveforms were tested.
+
+## Simulation and Verification
+
+The individual RTL modules and measurement flow were tested using Verilog testbenches. Hardware demonstration results are provided in the respective folders.
+
+### Period Estimation and Sampling Rate
+
+The XADC operates at an actual sampling rate of approximately 961.54 kSPS.
+
+The signal period is estimated by counting the number of samples between successive rising crossings of the calculated mean value.
+
+The estimated frequency is calculated as:
+
+\[
+f = \frac{F_s}{N}
+\]
+
+Where:
+- \(F_s\) = Actual sampling frequency (961.54 kSPS)
+- \(N\) = Number of samples per signal period
+
+For the tested 60 kHz input signal, the measurement engine reported a period of 16 samples.
+
+\[
+f = \frac{961540}{16}
+\]
+
+\[
+f \approx 60.1 \text{ kHz}
+\]
+
+Thus, 16 samples correspond to an estimated frequency of approximately 60 kHz.
+
+## Limitations and Operating Constraints
+
+The current implementation has the following limitations:
+
+1. **Unipolar Input Range:** The XADC input is configured for unipolar operation, accepting positive input voltages only. Therefore, AC signals such as sine, square and triangular waves require an appropriate DC offset to ensure that the entire waveform remains within the permitted input range.
+
+2. **Maximum Input Voltage:** The analog input voltage must remain within the 0–1 V range. Input signals exceeding this range are not supported by the current hardware configuration.
+
+3. **Finite Sampling Buffer:** The system captures 256 samples per measurement cycle. 
+
+## Future Improvements
+
+- Improved frequency estimation.
+- Digital filtering and noise analysis.
+- Larger sample buffer.
+- Continuous measurement mode.
+- Enhanced measurement accuracy and calibration.
+
+## References
+
+- AMD, [7 Series FPGAs and Zynq-7000 SoC XADC User Guide (UG480)](https://docs.amd.com/r/en-US/ug480_7Series_XADC/7-Series-FPGAs-and-Zynq-7000-SoC-XADC-Dual-12-Bit-1-MSPS-Analog-to-Digital-Converter-User-Guide-UG480).
+- Digilent, [Basys 3 FPGA Board Reference Manual](https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys3_rm.pdf).
+- AMD, [Vivado Design Suite User Guide: Synthesis (UG901)](https://docs.amd.com/r/en-US/ug901-vivado-synthesis/Running-Synthesis).
+
+
